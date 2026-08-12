@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <title>今日清单</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="resize-handle resize-n" data-edge="n"></div>
+  <div class="resize-handle resize-ne" data-edge="ne"></div>
+  <div class="resize-handle resize-e" data-edge="e"></div>
+  <div class="resize-handle resize-se" data-edge="se"></div>
+  <div class="resize-handle resize-s" data-edge="s"></div>
+  <div class="resize-handle resize-sw" data-edge="sw"></div>
+  <div class="resize-handle resize-w" data-edge="w"></div>
+  <div class="resize-handle resize-nw" data-edge="nw"></div>
+  <main class="app-shell">
+    <header class="titlebar">
+      <div class="brand"><span class="brand-mark">✓</span><span>今日清单</span></div>
+      <div class="window-actions">
+        <button id="pinBtn" class="icon-button active" title="取消置顶" aria-label="切换置顶">
+          <svg viewBox="0 0 24 24"><path d="M14 4l6 6-2 2-2-1-4 4v3l-1 1-3-3-3 3-1-1 3-3-3-3 1-1h3l4-4-1-2 2-2 1 1z"/></svg>
+        </button>
+        <button id="minBtn" class="icon-button" title="最小化" aria-label="最小化"><span class="min-line"></span></button>
+        <button id="maxBtn" class="icon-button" title="最大化" aria-label="最大化"><span class="max-box"></span></button>
+        <button id="closeBtn" class="icon-button close" title="关闭并退出" aria-label="关闭并退出">×</button>
+      </div>
+    </header>
+
+    <section class="main-view" id="mainView">
+      <div class="date-row">
+        <button id="prevDay" class="round-button" aria-label="前一天">‹</button>
+        <button id="dateButton" class="date-copy" title="回到今天">
+          <span id="dateTitle" class="date-title"></span>
+          <span id="dateSubtitle" class="date-subtitle"></span>
+        </button>
+        <button id="nextDay" class="round-button" aria-label="后一天">›</button>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-copy">
+          <span id="progressMessage">轻轻开始，完成第一件事</span>
+          <strong id="progressText">0 / 0</strong>
+        </div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+      </div>
+
+      <form id="addForm" class="add-form">
+        <span class="add-plus">＋</span>
+        <input id="taskInput" maxlength="80" autocomplete="off" placeholder="添加一件要做的事…">
+        <button type="submit">添加</button>
+      </form>
+
+      <div id="taskList" class="task-list"></div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-illustration"><span></span><span></span><span></span></div>
+        <p>这一天还没有安排</p>
+        <small>写下一件小事，让今天有个开始</small>
+      </div>
+    </section>
+
+    <section class="history-view hidden" id="historyView">
+      <div class="history-heading">
+        <div><h1>足迹</h1><p>看看走过的每一天</p></div>
+        <button id="backBtn" class="round-button" aria-label="返回">×</button>
+      </div>
+      <div class="stats-grid">
+        <div><strong id="totalDone">0</strong><span>累计完成</span></div>
+        <div><strong id="activeDays">0</strong><span>行动天数</span></div>
+        <div><strong id="streakDays">0</strong><span>连续天数</span></div>
+      </div>
+      <label class="search-box">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"></circle><path d="M16 16l4 4"></path></svg>
+        <input id="historySearch" placeholder="搜索完成过的事情">
+      </label>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <footer class="footer-nav">
+      <button id="todayTab" class="nav-item active"><span>○</span><b>今日</b></button>
+      <button id="historyTab" class="nav-item"><span>⌁</span><b>足迹</b></button>
+      <div class="footer-quote">一天，一点点。</div>
+    </footer>
+  </main>
+
+  <template id="taskTemplate">
+    <article class="task-item">
+      <button class="check-button" aria-label="切换完成状态"><span>✓</span></button>
+      <div class="task-content"><p></p><small></small></div>
+      <button class="delete-button" aria-label="删除任务">×</button>
+    </article>
+  </template>
+  <script src="renderer.js"></script>
+</body>
+</html>

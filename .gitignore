@@ -1,0 +1,8 @@
+node_modules/
+dist/
+test-output/
+data/
+assets/app-icon-source.png
+*.log
+.DS_Store
+Thumbs.db
